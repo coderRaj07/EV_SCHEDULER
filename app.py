@@ -5,7 +5,7 @@ import sys
 # Ensure the package root is in path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from core.routes import BLR_KOCHI, get_route_for_direction, get_route_by_id
+from core.routes import BLR_KOCHI, get_route_for_direction
 from utils.loader import load_all_scenarios
 from utils.time_utils import minutes_to_time, time_to_minutes
 from planner.dfs_planner import DFSPlanner
@@ -35,8 +35,9 @@ selected_name = st.selectbox(
 
 scenario = scenario_names[selected_name]
 
-# Resolve the route for this scenario (data-driven: scenario JSON can specify route_id)
-route = get_route_by_id(scenario.route_id) or BLR_KOCHI
+# Resolve the route for this scenario (data-driven: scenario JSON can specify route_segments).
+# Embedded route_segments take priority; fall back to default BLR_KOCHI.
+route = scenario.route or BLR_KOCHI
 
 route_desc = " → ".join(
     f"{s.start}({s.distance_km}km)" for s in route.segments

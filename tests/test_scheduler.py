@@ -8,7 +8,7 @@ import pytest
 from models.bus import Bus
 from models.charger import Charger
 from models.reservation import Reservation
-from core.routes import BLR_KOCHI, get_route_by_id
+from core.routes import BLR_KOCHI
 from planner.dfs_planner import DFSPlanner
 from planner.charging_policy import (
     FullRechargePolicy, PartialRechargePolicy,
@@ -274,7 +274,7 @@ class TestSchedulerWithScenario:
             reservation_strategy=scs,
             chargers=s1.chargers,
         )
-        route = get_route_by_id(s1.route_id)
+        route = s1.route or BLR_KOCHI
         for bus in s1.buses:
             bus_route = route.reversed() if bus.direction == 'REVERSE' else route
             result = scheduler.schedule_bus(bus_route, bus)
@@ -283,7 +283,7 @@ class TestSchedulerWithScenario:
     def test_curveball_multi_charger(self):
         from utils.loader import load_all_scenarios
         scenarios = load_all_scenarios()
-        cb = [s for s in scenarios if s.name == 'scenario_curveball'][0]
+        cb = [s for s in scenarios if s.name == 'curveball'][0]
         mcs = MultiChargerStrategy(chargers=cb.chargers)
         scheduler = Scheduler(
             planner=DFSPlanner(),
@@ -291,7 +291,7 @@ class TestSchedulerWithScenario:
             reservation_strategy=mcs,
             chargers=cb.chargers,
         )
-        route = get_route_by_id(cb.route_id)
+        route = cb.route or BLR_KOCHI
         for bus in cb.buses:
             bus_route = route.reversed() if bus.direction == 'REVERSE' else route
             result = scheduler.schedule_bus(bus_route, bus)
@@ -308,7 +308,7 @@ class TestSchedulerWithScenario:
             reservation_strategy=scs,
             chargers=s1.chargers,
         )
-        route = get_route_by_id(s1.route_id)
+        route = s1.route or BLR_KOCHI
         results = scheduler.schedule_all_buses(route, s1.buses[:3])
         assert len(results) == 3
         for r in results:
@@ -332,7 +332,7 @@ class TestSchedulerWithScenario:
     def test_handed_on_spot(self):
         from utils.loader import load_all_scenarios
         scenarios = load_all_scenarios()
-        h = [s for s in scenarios if s.name == 'scenario_handed_on_spot'][0]
+        h = [s for s in scenarios if s.name == 'live_scenario'][0]
         scs = SingleChargerStrategy(chargers=h.chargers)
         scheduler = Scheduler(
             planner=DFSPlanner(),
@@ -340,7 +340,7 @@ class TestSchedulerWithScenario:
             reservation_strategy=scs,
             chargers=h.chargers,
         )
-        route = get_route_by_id(h.route_id)
+        route = h.route or BLR_KOCHI
         for bus in h.buses:
             bus_route = route.reversed() if bus.direction == 'REVERSE' else route
             result = scheduler.schedule_bus(bus_route, bus)

@@ -81,10 +81,17 @@ class Scheduler:
                 best_timeline = timeline
 
         self._restore_reservation(snapshot)
-        if best_plan:
-            best_timeline = self._simulate_journey(
-                bus, station_distances, minutes_per_km, best_plan, final_station
-            )
+        if best_plan and best_timeline:
+            # Re-commit the winning timeline's reservations directly.
+            # Avoids a second _simulate_journey() pass over the same plan.
+            for entry in best_timeline:
+                if entry["event"] == "charge":
+                    self.reservation.reserve(
+                        station_id=entry["station"],
+                        arrival_time=entry["_arrival_minutes"],
+                        bus_id=bus.id,
+                        operator=bus.operator,
+                    )
 
         return {
             "plan": best_plan,
