@@ -2,7 +2,7 @@
   "scenarioId": 5,
   "weights": {
     "individual": 1.0,
-    "operator": 0.0,
+    "operator": 1.0,
     "overall": 1.0
   },
   "buses": [
