@@ -1,0 +1,25 @@
+{
+  "scenarioId": 99,
+  "description": "Scenario handed on the spot — fresh departure schedule from reviewer",
+  "weights": {
+    "individual": 1.5,
+    "operator": 2.0,
+    "overall": 1.0
+  },
+  "buses": [
+    {"id": "bus-EXP-01", "operator": "redbus",  "direction": "FORWARD", "departure": "06:00", "range_km": 240, "speed_kmph": 60},
+    {"id": "bus-EXP-02", "operator": "greenbus","direction": "FORWARD", "departure": "06:15", "range_km": 240, "speed_kmph": 60},
+    {"id": "bus-EXP-03", "operator": "redbus",  "direction": "FORWARD", "departure": "06:30", "range_km": 240, "speed_kmph": 60},
+    {"id": "bus-EXP-04", "operator": "bluebus", "direction": "FORWARD", "departure": "06:45", "range_km": 240, "speed_kmph": 60},
+    {"id": "bus-EXP-05", "operator": "greenbus","direction": "FORWARD", "departure": "07:00", "range_km": 240, "speed_kmph": 60},
+    {"id": "bus-EXP-06", "operator": "redbus",  "direction": "REVERSE", "departure": "06:30", "range_km": 240, "speed_kmph": 60},
+    {"id": "bus-EXP-07", "operator": "bluebus", "direction": "REVERSE", "departure": "06:45", "range_km": 240, "speed_kmph": 60},
+    {"id": "bus-EXP-08", "operator": "greenbus","direction": "REVERSE", "departure": "07:00", "range_km": 240, "speed_kmph": 60}
+  ],
+  "chargers": [
+    {"id": "CH-A", "station_id": "A", "charge_minutes": 25},
+    {"id": "CH-B", "station_id": "B", "charge_minutes": 25},
+    {"id": "CH-C", "station_id": "C", "charge_minutes": 25},
+    {"id": "CH-D", "station_id": "D", "charge_minutes": 25}
+  ]
+}

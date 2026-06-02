@@ -1,0 +1,26 @@
+{
+  "scenarioId": 100,
+  "route_id": "blr-kochi-e",
+  "description": "Curveball: new station E, doubled chargers at B, swapped in new operator 'speedbus', changed B-C distance from 100→80km",
+  "weights": {
+    "individual": 1.0,
+    "operator": 3.0,
+    "overall": 1.0
+  },
+  "buses": [
+    {"id": "bus-CB-01", "operator": "speedbus", "direction": "FORWARD", "departure": "07:00", "range_km": 260, "speed_kmph": 60},
+    {"id": "bus-CB-02", "operator": "kpn",      "direction": "FORWARD", "departure": "07:15", "range_km": 240, "speed_kmph": 60},
+    {"id": "bus-CB-03", "operator": "speedbus", "direction": "FORWARD", "departure": "07:30", "range_km": 260, "speed_kmph": 60},
+    {"id": "bus-CB-04", "operator": "kpn",      "direction": "FORWARD", "departure": "07:45", "range_km": 240, "speed_kmph": 60},
+    {"id": "bus-CB-05", "operator": "speedbus", "direction": "REVERSE", "departure": "07:00", "range_km": 260, "speed_kmph": 60},
+    {"id": "bus-CB-06", "operator": "flixbus",  "direction": "REVERSE", "departure": "07:30", "range_km": 240, "speed_kmph": 60}
+  ],
+  "chargers": [
+    {"id": "CH-A", "station_id": "A", "charge_minutes": 25},
+    {"id": "CH-B1", "station_id": "B", "charge_minutes": 25},
+    {"id": "CH-B2", "station_id": "B", "charge_minutes": 25},
+    {"id": "CH-C", "station_id": "C", "charge_minutes": 25},
+    {"id": "CH-D", "station_id": "D", "charge_minutes": 25},
+    {"id": "CH-E", "station_id": "E", "charge_minutes": 20}
+  ]
+}
